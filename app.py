@@ -215,7 +215,7 @@ with col_pie:
         height=340,
         title=dict(text="Allocation by Market Value", font=dict(size=13), x=0.5),
     )
-    st.plotly_chart(fig_pie, use_container_width=True)
+    st.plotly_chart(fig_pie, width="stretch")
 
 with col_hist:
     if history.empty:
@@ -240,7 +240,7 @@ with col_hist:
             xaxis=dict(gridcolor="#1f2330", zerolinecolor="#1f2330", tickformat="%b %d", type="date"),
             yaxis=dict(tickprefix="$", gridcolor="#1f2330", zerolinecolor="#1f2330"),
         )
-        st.plotly_chart(fig_hist, use_container_width=True)
+        st.plotly_chart(fig_hist, width="stretch")
 
 # --- Sector allocation ---
 st.markdown('<div class="section-title">Sector Allocation</div>', unsafe_allow_html=True)
@@ -269,7 +269,7 @@ fig_sector.update_layout(
     xaxis=dict(tickprefix="₩", gridcolor="#1f2330", zerolinecolor="#1f2330"),
     yaxis=dict(gridcolor="#1f2330", zerolinecolor="#1f2330"),
 )
-st.plotly_chart(fig_sector, use_container_width=True)
+st.plotly_chart(fig_sector, width="stretch")
 
 # --- Portfolio Risk ---
 st.markdown('<div class="section-title">Portfolio Risk</div>', unsafe_allow_html=True)
@@ -332,7 +332,7 @@ else:
         xaxis=dict(side="bottom"),
         yaxis=dict(autorange="reversed"),
     )
-    st.plotly_chart(fig_corr, use_container_width=True)
+    st.plotly_chart(fig_corr, width="stretch")
 
     st.caption(
         "Pairwise correlation of daily returns over ~6 months. "
@@ -385,7 +385,7 @@ styled = (
     ])
 )
 
-st.dataframe(styled, use_container_width=True, hide_index=True)
+st.dataframe(styled, width="stretch", hide_index=True)
 
 # --- Per-ticker price chart ---
 st.markdown('<div class="section-title">30-Day Price Charts</div>', unsafe_allow_html=True)
@@ -420,4 +420,4 @@ for i, tk in enumerate(tickers):
             xaxis=dict(showticklabels=False, gridcolor="#1f2330"),
             yaxis=dict(tickprefix="$", gridcolor="#1f2330"),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
