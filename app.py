@@ -27,14 +27,14 @@ st.markdown("""
   .stApp { background-color: #0e1117; color: #e0e0e0; }
 
   /* Metric cards */
-  [data-testid="metric-container"] {
+  [data-testid="stMetric"], [data-testid="metric-container"] {
     background: #1c1f26;
     border: 1px solid #2a2d36;
     border-radius: 12px;
     padding: 16px 20px;
   }
-  [data-testid="metric-container"] label { color: #9ca3af !important; font-size: 0.78rem; letter-spacing: 0.05em; }
-  [data-testid="metric-container"] [data-testid="stMetricValue"] { color: #f0f0f0 !important; font-size: 1.6rem; font-weight: 700; }
+  [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p { color: #9ca3af !important; font-size: 0.78rem; letter-spacing: 0.05em; }
+  [data-testid="stMetricValue"] { color: #f0f0f0 !important; font-size: 1.6rem; font-weight: 700; }
   [data-testid="stMetricDelta"] { font-size: 0.85rem !important; }
 
   /* Dataframe */
@@ -238,7 +238,7 @@ with col_hist:
             title=dict(text="Portfolio Value Over Time", font=dict(size=13), x=0),
             showlegend=False,
             xaxis=dict(gridcolor="#1f2330", zerolinecolor="#1f2330", tickformat="%b %d", type="date"),
-            yaxis=dict(tickprefix="$", gridcolor="#1f2330", zerolinecolor="#1f2330"),
+            yaxis=dict(tickprefix="₩", gridcolor="#1f2330", zerolinecolor="#1f2330"),
         )
         st.plotly_chart(fig_hist, width="stretch")
 
@@ -418,6 +418,6 @@ for i, tk in enumerate(tickers):
             title=dict(text=f"{label}  <span style='color:{clr};font-size:13px'>{chg:+.2f}%</span>", font=dict(size=14), x=0),
             showlegend=False,
             xaxis=dict(showticklabels=False, gridcolor="#1f2330"),
-            yaxis=dict(tickprefix="$", gridcolor="#1f2330"),
+            yaxis=dict(tickprefix="₩", gridcolor="#1f2330"),
         )
         st.plotly_chart(fig, width="stretch")

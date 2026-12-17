@@ -1,0 +1,34 @@
+name: Keep Dashboard Awake
+
+on:
+  schedule:
+    # Every 6 hours. Streamlit Community Cloud sleeps apps that go without visitors.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Open dashboard and wake if asleep
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+
+      - name: Visit dashboard
+        run: python scripts/keep_awake.py
+
+      - name: Upload screenshot on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keep-awake-failure
+          path: keep_awake_failure.png

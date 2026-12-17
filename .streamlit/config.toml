@@ -1,0 +1,8 @@
+# Dark theme to match the custom CSS in app.py. Without this, Streamlit falls back to its
+# light theme and draws dark text on the app's near-black background.
+[theme]
+base = "dark"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#1c1f26"
+textColor = "#e0e0e0"
+primaryColor = "#6366f1"

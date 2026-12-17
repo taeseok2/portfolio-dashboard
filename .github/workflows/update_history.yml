@@ -19,9 +19,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Read the CI workflow's latest completed run on main specifically, so other
+          # workflows (such as the keep-awake ping) can't block or unblock the refresh.
           STATUS=$(gh api \
-            "repos/${{ github.repository }}/commits/main/check-suites" \
-            --jq '[.check_suites[] | select(.app.slug=="github-actions")] | .[0].conclusion')
+            "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1" \
+            --jq '.workflow_runs[0].conclusion')
           echo "CI conclusion on main: $STATUS"
           if [ "$STATUS" != "success" ] && [ "$STATUS" != "null" ]; then
             echo "CI is not passing on main (conclusion=$STATUS). Aborting history update."
