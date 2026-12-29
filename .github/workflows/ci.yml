@@ -84,4 +84,8 @@ jobs:
         run: pip install pip-audit
 
       - name: Audit production dependencies
-        run: pip-audit -r requirements.txt --progress-spinner off
+        # Temporary exception: CVE-2026-137940 (Pillow ImageMath integer overflow crash) has no
+        # fixed release yet, and this app never calls ImageMath. Remove once Pillow ships a fix.
+        run: >-
+          pip-audit -r requirements.txt --progress-spinner off
+          --ignore-vuln CVE-2026-137940
